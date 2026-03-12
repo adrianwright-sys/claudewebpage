@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RiskShield — Pricing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d1117;
+    --paper: #f5f2eb;
+    --paper2: #ece8de;
+    --accent: #c8400a;
+    --accent2: #1a5c3a;
+    --muted: #7a7468;
+    --border: #d4cfc4;
+    --gold: #c9a84c;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Instrument Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .logo-mark {
+    width: 28px; height: 28px;
+    background: var(--accent);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: inline-block;
+  }
+
+  nav { display: flex; gap: 2rem; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  nav a:hover { color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 6rem 4rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    max-width: 700px;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 500px;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+  }
+
+  /* ── CALCULATOR ── */
+  .calc-section {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 4rem;
+    margin: 0 4rem 4rem;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .calc-section::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 280px; height: 280px;
+    border: 1px solid rgba(245,242,235,0.06);
+    border-radius: 50%;
+  }
+
+  .calc-section::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border: 1px solid rgba(245,242,235,0.08);
+    border-radius: 50%;
+  }
+
+  .calc-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .calc-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,242,235,0.4);
+    margin-bottom: 2rem;
+  }
+
+  .calc-left h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .calc-left p {
+    color: rgba(245,242,235,0.55);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .slider-wrap { margin-top: 2rem; }
+
+  .slider-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.75rem;
+  }
+
+  .slider-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: rgba(245,242,235,0.5);
+    text-transform: uppercase;
+  }
+
+  .slider-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--paper);
+  }
+
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 2px;
+    background: rgba(245,242,235,0.15);
+    outline: none;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+  .result-box {
+    background: rgba(245,242,235,0.05);
+    border: 1px solid rgba(245,242,235,0.1);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative;
+  }
+
+  .result-monthly {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,242,235,0.35);
+    margin-bottom: 0.5rem;
+  }
+
+  .result-price {
+    font-family: 'DM Serif Display', serif;
+    font-size: 4rem;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .result-price sup {
+    font-size: 1.5rem;
+    vertical-align: super;
+    margin-right: 2px;
+  }
+
+  .result-per {
+    color: rgba(245,242,235,0.35);
+    font-size: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .result-breakdown {
+    border-top: 1px solid rgba(245,242,235,0.08);
+    padding-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+  }
+
+  .breakdown-row span:first-child { color: rgba(245,242,235,0.45); }
+  .breakdown-row span:last-child { font-family: 'DM Mono', monospace; }
+
+  .tier-badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .badge-starter { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid rgba(201,168,76,0.25); }
+  .badge-growth  { background: rgba(26,92,58,0.25); color: #4ade80; border: 1px solid rgba(74,222,128,0.2); }
+  .badge-scale   { background: rgba(200,64,10,0.2); color: #f97316; border: 1px solid rgba(249,115,22,0.25); }
+  .badge-enterprise { background: rgba(99,102,241,0.2); color: #a5b4fc; border: 1px solid rgba(165,180,252,0.25); }
+
+  .savings-pill {
+    position: absolute;
+    top: -12px; right: 1.5rem;
+    background: var(--accent2);
+    color: #4ade80;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    display: none;
+  }
+
+  /* ── PRICING TIERS ── */
+  .tiers-section {
+    padding: 2rem 4rem 6rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .tier-card {
+    background: var(--paper);
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .tier-card:hover { background: var(--paper2); }
+
+  .tier-card.featured {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .tier-card.featured:hover { background: #161c25; }
+
+  .tier-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.4rem;
+  }
+
+  .tier-range {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .tier-card.featured .tier-range { color: rgba(245,242,235,0.4); }
+
+  .tier-price-wrap { margin-bottom: 2rem; }
+
+  .tier-price {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3rem;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .tier-price sup {
+    font-size: 1.2rem;
+    vertical-align: super;
+  }
+
+  .tier-price-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+
+  .tier-card.featured .tier-price-note { color: rgba(245,242,235,0.4); }
+
+  .tier-divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 1.5rem;
+  }
+
+  .tier-card.featured .tier-divider { background: rgba(245,242,235,0.1); }
+
+  .tier-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .tier-features li {
+    font-size: 0.82rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .tier-card.featured .tier-features li { color: rgba(245,242,235,0.6); }
+
+  .tier-features li::before {
+    content: '—';
+    color: var(--accent);
+    flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+  }
+
+  .tier-card.featured .tier-features li::before { color: #4ade80; }
+
+  .tier-cta {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+
+  .cta-outline {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--ink);
+  }
+
+  .cta-outline:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .cta-solid {
+    background: var(--accent);
+    border: 1.5px solid var(--accent);
+    color: #fff;
+  }
+
+  .cta-solid:hover {
+    background: #a83408;
+    border-color: #a83408;
+  }
+
+  .featured-marker {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+  }
+
+  /* ── VOLUME TABLE ── */
+  .volume-section {
+    background: var(--paper2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 4rem;
+    margin-bottom: 4rem;
+  }
+
+  .volume-inner { max-width: 1200px; margin: 0 auto; }
+
+  .volume-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 3rem;
+    align-items: end;
+  }
+
+  .volume-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .volume-header p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  thead th {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+
+  tbody tr:hover { background: rgba(0,0,0,0.02); }
+  tbody tr:last-child { border-bottom: none; }
+
+  tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+  }
+
+  td.t-tier { font-weight: 600; }
+  td.t-range { font-family: 'DM Mono', monospace; color: var(--muted); font-size: 0.8rem; }
+  td.t-price { font-family: 'DM Mono', monospace; font-size: 0.9rem; }
+  td.t-save { color: var(--accent2); font-family: 'DM Mono', monospace; font-size: 0.8rem; }
+
+  .bar-cell { width: 200px; }
+  .bar-bg {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.6s ease;
+  }
+
+  /* ── FAQ ROW ── */
+  .faq-section {
+    padding: 0 4rem 6rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 1.25rem 1.5rem;
+    text-align: left;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    color: var(--ink);
+    transition: background 0.15s;
+  }
+
+  .faq-q:hover { background: var(--paper2); }
+
+  .faq-icon {
+    width: 18px; height: 18px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    color: var(--muted);
+    transition: transform 0.2s;
+  }
+
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+    padding: 0 1.5rem;
+  }
+
+  .faq-item.open .faq-a { max-height: 200px; padding: 0 1.5rem 1.25rem; }
+
+  /* ── FOOTER CTA ── */
+  .footer-cta {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 5rem 4rem;
+    text-align: center;
+  }
+
+  .footer-cta h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+  }
+
+  .footer-cta h2 em { font-style: italic; color: rgba(245,242,235,0.4); }
+
+  .footer-cta p { color: rgba(245,242,235,0.45); margin-bottom: 2.5rem; font-size: 0.95rem; }
+
+  .cta-group { display: flex; gap: 1rem; justify-content: center; }
+
+  .btn-primary {
+    padding: 0.9rem 2rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+
+  .btn-primary:hover { background: #a83408; }
+
+  .btn-ghost {
+    padding: 0.9rem 2rem;
+    background: transparent;
+    color: rgba(245,242,235,0.6);
+    border: 1px solid rgba(245,242,235,0.2);
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .btn-ghost:hover { border-color: rgba(245,242,235,0.5); color: var(--paper); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.35s; }
+
+  @media (max-width: 900px) {
+    header { padding: 1.5rem 2rem; }
+    nav { display: none; }
+    .hero { padding: 3rem 2rem 2rem; }
+    .calc-section { margin: 0 2rem 2rem; padding: 2rem; }
+    .calc-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .tiers-section { padding: 2rem 2rem 4rem; }
+    .tiers-grid { grid-template-columns: 1fr 1fr; }
+    .volume-section { padding: 3rem 2rem; }
+    .volume-header { grid-template-columns: 1fr; gap: 1rem; }
+    .faq-section { padding: 0 2rem 4rem; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .footer-cta { padding: 4rem 2rem; }
+    .cta-group { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <span class="logo-mark"></span>
+    RiskShield
+  </div>
+  <nav>
+    <a href="#">Platform</a>
+    <a href="#">Solutions</a>
+    <a href="#">Pricing</a>
+    <a href="#">Docs</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label fade-up">Transparent Pricing</div>
+  <h1 class="fade-up delay-1">Risk <em>coverage</em> that scales with you.</h1>
+  <p class="hero-sub fade-up delay-2">Straightforward per-seat pricing with volume discounts built in. The more your organisation grows, the less you pay per user.</p>
+</section>
+
+<!-- INTERACTIVE CALCULATOR -->
+<section style="max-width:1200px; margin: 0 auto;">
+<div class="calc-section fade-up delay-3">
+  <div class="calc-inner">
+    <div class="calc-left">
+      <div class="calc-label">// Live Cost Calculator</div>
+      <h2>How many users do you need?</h2>
+      <p>Drag the slider to instantly see your monthly cost and per-seat rate. Volume discounts apply automatically.</p>
+
+      <div class="slider-wrap">
+        <div class="slider-row">
+          <span class="slider-title">Users</span>
+          <span class="slider-val" id="userCount">250</span>
+        </div>
+        <input type="range" id="userSlider" min="1" max="1500" value="250" step="1">
+
+        <div class="slider-row">
+          <span class="slider-title">Billing Cycle</span>
+        </div>
+        <div style="display:flex; gap:0.75rem; margin-bottom:1.5rem;">
+          <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;font-size:0.8rem;">
+            <input type="radio" name="billing" value="monthly" checked style="accent-color:var(--accent)"> Monthly
+          </label>
+          <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;font-size:0.8rem;">
+            <input type="radio" name="billing" value="annual" style="accent-color:var(--accent)"> Annual <span style="color:#4ade80;font-size:0.7rem;margin-left:0.2rem;">Save 20%</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-right">
+      <div class="result-box">
+        <div class="savings-pill" id="savingsPill">20% saved vs monthly</div>
+        <div id="tierBadge" class="tier-badge badge-growth">Growth Tier</div>
+        <div class="result-monthly">Total monthly cost</div>
+        <div class="result-price" id="totalPrice"><sup>$</sup>3,475</div>
+        <div class="result-per" id="perSeatNote">$13.90 per seat · 250 users</div>
+        <div class="result-breakdown">
+          <div class="breakdown-row">
+            <span>Per-seat rate</span>
+            <span id="bdRate">$13.90</span>
+          </div>
+          <div class="breakdown-row">
+            <span>Number of users</span>
+            <span id="bdUsers">250</span>
+          </div>
+          <div class="breakdown-row">
+            <span>Billing cycle</span>
+            <span id="bdCycle">Monthly</span>
+          </div>
+          <div class="breakdown-row">
+            <span>Annual total</span>
+            <span id="bdAnnual">$41,700</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PRICING TIERS -->
+<section class="tiers-section">
+  <div class="section-label">Pricing Tiers</div>
+  <div class="tiers-grid">
+
+    <!-- Starter -->
+    <div class="tier-card">
+      <div class="tier-badge badge-starter">Starter</div>
+      <div class="tier-name">Starter</div>
+      <div class="tier-range">1–49 users</div>
+      <div class="tier-price-wrap">
+        <div class="tier-price"><sup>$</sup>25</div>
+        <div class="tier-price-note">per seat / month</div>
+      </div>
+      <div class="tier-divider"></div>
+      <ul class="tier-features">
+        <li>Core risk register & tracking</li>
+        <li>5 risk frameworks</li>
+        <li>Basic reporting dashboard</li>
+        <li>Email alerts & notifications</li>
+        <li>2 integrations</li>
+        <li>Community support</li>
+      </ul>
+      <a href="#" class="tier-cta cta-outline">Get Started</a>
+    </div>
+
+    <!-- Growth -->
+    <div class="tier-card featured">
+      <div class="featured-marker"></div>
+      <div class="tier-badge badge-growth">Most Popular</div>
+      <div class="tier-name">Growth</div>
+      <div class="tier-range">50–249 users</div>
+      <div class="tier-price-wrap">
+        <div class="tier-price"><sup>$</sup>18</div>
+        <div class="tier-price-note">per seat / month</div>
+      </div>
+      <div class="tier-divider"></div>
+      <ul class="tier-features">
+        <li>Everything in Starter</li>
+        <li>Unlimited risk frameworks</li>
+        <li>Advanced analytics & heatmaps</li>
+        <li>Automated compliance workflows</li>
+        <li>10 integrations</li>
+        <li>Priority email support</li>
+      </ul>
+      <a href="#" class="tier-cta cta-solid">Start Free Trial</a>
+    </div>
+
+    <!-- Scale -->
+    <div class="tier-card">
+      <div class="tier-badge badge-scale">Scale</div>
+      <div class="tier-name">Scale</div>
+      <div class="tier-range">250–999 users</div>
+      <div class="tier-price-wrap">
+        <div class="tier-price"><sup>$</sup>10</div>
+        <div class="tier-price-note">per seat / month</div>
+      </div>
+      <div class="tier-divider"></div>
+      <ul class="tier-features">
+        <li>Everything in Growth</li>
+        <li>Multi-entity risk management</li>
+        <li>Custom risk taxonomies</li>
+        <li>Role-based access control</li>
+        <li>Unlimited integrations</li>
+        <li>Dedicated CSM</li>
+      </ul>
+      <a href="#" class="tier-cta cta-outline">Get Started</a>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="tier-card">
+      <div class="tier-badge badge-enterprise">Enterprise</div>
+      <div class="tier-name">Enterprise</div>
+      <div class="tier-range">1,000+ users</div>
+      <div class="tier-price-wrap">
+        <div class="tier-price"><sup>$</sup>5</div>
+        <div class="tier-price-note">per seat / month</div>
+      </div>
+      <div class="tier-divider"></div>
+      <ul class="tier-features">
+        <li>Everything in Scale</li>
+        <li>Custom SLA & uptime guarantees</li>
+        <li>On-premise deployment option</li>
+        <li>SSO / SAML 2.0</li>
+        <li>Custom contract & invoicing</li>
+        <li>24/7 dedicated support team</li>
+      </ul>
+      <a href="#" class="tier-cta cta-outline">Contact Sales</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- VOLUME TABLE -->
+<div class="volume-section">
+  <div class="volume-inner">
+    <div class="volume-header">
+      <div>
+        <div class="section-label" style="margin-bottom:1rem;">Volume Breakdown</div>
+        <h2>Full rate card by user band</h2>
+      </div>
+      <p>Per-seat pricing decreases as your organisation scales. All prices in USD, billed monthly. Annual billing saves a further 20%.</p>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Tier</th>
+          <th>User Range</th>
+          <th>Per Seat / Month</th>
+          <th>Example: 100 Users</th>
+          <th>vs. Max Rate</th>
+          <th class="bar-cell">Discount Depth</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="t-tier">Starter</td>
+          <td class="t-range">1 – 49</td>
+          <td class="t-price">$25.00</td>
+          <td class="t-price">—</td>
+          <td class="t-save">—</td>
+          <td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:100%;background:#c9a84c"></div></div></td>
+        </tr>
+        <tr>
+          <td class="t-tier">Growth</td>
+          <td class="t-range">50 – 249</td>
+          <td class="t-price">$18.00</td>
+          <td class="t-price">$1,800 / mo</td>
+          <td class="t-save">28% off</td>
+          <td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:72%"></div></div></td>
+        </tr>
+        <tr>
+          <td class="t-tier">Scale</td>
+          <td class="t-range">250 – 999</td>
+          <td class="t-price">$10.00</td>
+          <td class="t-price">—</td>
+          <td class="t-save">60% off</td>
+          <td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div></td>
+        </tr>
+        <tr>
+          <td class="t-tier">Enterprise</td>
+          <td class="t-range">1,000+</td>
+          <td class="t-price">$5.00</td>
+          <td class="t-price">—</td>
+          <td class="t-save">80% off</td>
+          <td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:20%"></div></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="section-label">Common Questions</div>
+  <div class="faq-grid">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How is my user count determined?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Your tier is based on the total number of active licensed users in your account at billing time. You can add or remove users at any time; billing adjusts automatically at the next cycle.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Can I switch tiers mid-contract?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Yes. Upgrades take effect immediately and are prorated. Downgrades take effect at the start of the next billing period. Enterprise customers have custom flexibility built into their agreements.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Is there a free trial?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Growth tier customers get a 14-day free trial, no credit card required. Enterprise prospects can arrange a guided proof-of-concept with our solutions team.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How does annual billing work?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Annual plans are billed upfront for 12 months and offer a 20% discount compared to monthly billing. You lock in your current tier rate for the full year, protecting you from any future price changes.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What payment methods do you accept?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">We accept all major credit cards, ACH bank transfer, and wire transfer. Enterprise accounts can be invoiced on net-30 terms. We support multi-currency billing for global organisations.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Are there discounts for non-profits or public sector?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Yes. We offer additional discounts of up to 30% for verified non-profit organisations and public sector bodies. Please contact our sales team with your organisation details to apply.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta">
+  <h2>Ready to manage risk <em>properly?</em></h2>
+  <p>Join 2,400+ organisations already running on RiskShield.</p>
+  <div class="cta-group">
+    <a href="#" class="btn-primary">Start Free Trial</a>
+    <a href="#" class="btn-ghost">Talk to Sales</a>
+  </div>
+</div>
+
+<script>
+  // ── PRICING LOGIC ──
+  const tiers = [
+    { min: 1,    max: 49,   rate: 25,  label: 'Starter Tier',    badge: 'badge-starter' },
+    { min: 50,   max: 249,  rate: 18,  label: 'Growth Tier',     badge: 'badge-growth'  },
+    { min: 250,  max: 999,  rate: 10,  label: 'Scale Tier',      badge: 'badge-scale'   },
+    { min: 1000, max: 9999, rate: 5,   label: 'Enterprise Tier', badge: 'badge-enterprise' },
+  ];
+
+  function getTier(n) {
+    return tiers.find(t => n >= t.min && n <= t.max) || tiers[tiers.length - 1];
+  }
+
+  function fmt(n) {
+    return n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  }
+
+  function update() {
+    const users = parseInt(document.getElementById('userSlider').value);
+    const annual = document.querySelector('input[name=billing]:checked').value === 'annual';
+    const tier = getTier(users);
+    const rate = annual ? tier.rate * 0.8 : tier.rate;
+    const total = rate * users;
+    const annualTotal = total * 12;
+
+    document.getElementById('userCount').textContent = users.toLocaleString();
+    document.getElementById('totalPrice').innerHTML = `<sup>$</sup>${fmt(total)}`;
+    document.getElementById('perSeatNote').textContent = `$${fmt(rate)} per seat · ${users.toLocaleString()} users`;
+    document.getElementById('bdRate').textContent = `$${fmt(rate)}`;
+    document.getElementById('bdUsers').textContent = users.toLocaleString();
+    document.getElementById('bdCycle').textContent = annual ? 'Annual (billed yearly)' : 'Monthly';
+    document.getElementById('bdAnnual').textContent = `$${fmt(annualTotal)}`;
+
+    const badge = document.getElementById('tierBadge');
+    badge.className = `tier-badge ${tier.badge}`;
+    badge.textContent = tier.label;
+
+    const pill = document.getElementById('savingsPill');
+    pill.style.display = annual ? 'block' : 'none';
+  }
+
+  document.getElementById('userSlider').addEventListener('input', update);
+  document.querySelectorAll('input[name=billing]').forEach(r => r.addEventListener('change', update));
+  update();
+
+  // ── FAQ TOGGLE ──
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    item.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
